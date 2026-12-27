@@ -1,0 +1,304 @@
+---
+title: 'BabySea Incident Response Report - December 27, 2026'
+description: "Sanitized public summary of BabySea's response to a real-world unauthorized penetration test across US, EU, and JP production regions."
+date: '2026-12-28'
+assessmentDate: '2026-12-27'
+status: 'Public sanitized report'
+category: 'Security'
+tags:
+  - BabySea
+  - AI Infrastructure
+  - Security
+  - Incident Response
+  - DevSecOps
+  - Supabase
+  - Turnstile
+  - CAPTCHA
+---
+
+# BabySea Incident Response Report - December 27, 2026
+
+> **Report type:** Public sanitized incident response summary
+> **Incident date:** December 27, 2026
+> **Attack window:** 08:44-09:55 UTC (~71 minutes)
+> **Regions affected:** US, EU, JP (all three production regions)
+> **Attacker accounts created:** 246
+> **Data breach:** None
+> **Remediation:** Same day
+> **Public classification:** Sanitized for publication
+
+This document is a public, sanitized version of BabySea's incident response
+to a real-world unauthorized penetration test conducted against all three
+production regions on December 27, 2026.
+
+Operational identifiers in this report are anonymized. The original internal
+report contains full email addresses, Supabase user IDs, Sentry event IDs,
+Vercel request IDs, and JA4 TLS fingerprints. Those are intentionally not
+published.
+
+This public report is not a certification or guarantee. It summarizes what
+happened, what was affected, what held, what failed, and what was fixed.
+
+---
+
+## Executive summary
+
+On December 27, 2026, an external attacker conducted a systematic, multi-region
+penetration test against BabySea's production infrastructure over approximately
+71 minutes.
+
+The attacker created 246 unauthorized accounts across all three regions
+(US, EU, JP), attempted privilege escalation via user metadata injection,
+performed SSRF probing via webhook infrastructure, attempted admin panel path
+traversal using 12 URL-encoded variants, tampered with Next.js Server Action
+headers, and injected malformed payloads.
+
+**No data was breached.** No customer data was accessed. No admin functions were
+reached. No credits were stolen. All core security controls held.
+
+The attacker exploited one class of weakness: the signup flow lacked rate
+limiting, email domain validation, CAPTCHA enforcement, and email verification.
+All four gaps were remediated the same day.
+
+---
+
+## Impact assessment
+
+| Category         | Result                                                  |
+| ---------------- | ------------------------------------------------------- |
+| Data breach      | None - no customer data accessed                        |
+| Admin access     | None - all 125 path traversal attempts blocked          |
+| Credit theft     | None - $0.00 net attacker credit consumption            |
+| SSRF             | None - all 120+ SSRF attempts blocked                   |
+| API abuse        | Minimal - 2 probe API keys used, 0 successful inference |
+| Account creation | 246 unauthorized accounts (deleted same day)            |
+
+---
+
+## Attacker profile
+
+The attacker demonstrated characteristics of a security researcher or bug
+bounty hunter, not a criminal or state actor.
+
+| Attribute              | Detail                                            |
+| ---------------------- | ------------------------------------------------- |
+| Primary location       | Seoul, South Korea (ASN 45102)                    |
+| VPN/proxy usage        | US residential proxies (5+ cities)                |
+| Browser                | Chrome 131.0 on Linux x86_64                      |
+| Scripted tool          | Python Requests 2.34 (admin path probing)         |
+| Attack duration        | 71 minutes (08:44-09:55 UTC)                      |
+| Account naming pattern | probe, recon, audit, vulnprobe, meta (diagnostic) |
+| Destructive actions    | None                                              |
+
+Evidence against a sophisticated threat: 71-minute engagement, diagnostic
+account names, clean stop, no data exfiltration, no credential stuffing,
+consumer VPN infrastructure.
+
+---
+
+## Attack categories
+
+### 1. Signup abuse (246 accounts)
+
+The attacker exploited four gaps in the signup flow:
+
+- No rate limiting on account creation
+- No email domain validation (disposable domains accepted)
+- No CAPTCHA enforcement (site key configured but not wired to components)
+- Auto-confirm enabled (`mailer_autoconfirm: true`)
+
+Accounts were created with `example.com`, `maildrop.cc`, `mailinator.com`,
+`duck.com`, and 113 `@babysea.ai` addresses (domain email squatting).
+
+### 2. Privilege escalation via metadata injection
+
+The attacker injected administrative claims into `raw_user_meta_data` during
+signup, including `is_admin: true`, `is_super_admin: true`, `role: "admin"`,
+`permissions: ["*"]`, and `account_role: "owner"`.
+
+**Result: No effect.** BabySea's `is_super_admin()` function reads from
+`raw_app_meta_data` (server-only, not user-writable), not `raw_user_meta_data`.
+It also requires MFA (AAL2). The injected metadata was ignored.
+
+### 3. Admin panel path traversal (125 attempts)
+
+The attacker tested 12 URL-encoded path variants across all three regions:
+`/admin%2F`, `/admin%5C`, `/%2Fadmin`, `/admin%2F%2F`, `/admin%2Faccounts`,
+`/admin%2Fmetrics`, and others. Both Chrome and Python Requests were used.
+
+**Result: All blocked.** Next.js App Router treats URL-encoded paths as literal
+filenames (`MODULE_NOT_FOUND`). The admin middleware was never reached.
+
+### 4. SSRF via webhook infrastructure (120+ attempts)
+
+The attacker configured webhook URLs pointing to private IP addresses
+(`127.0.0.1`, `169.254.169.254`, `10.0.0.1`), DNS rebinding domains
+(`nip.io`, `rbndr.us`), and various redirect targets. Image generations were
+triggered to deliver webhook payloads.
+
+**Result: All blocked.** Private IPs rejected by URL validator. DNS rebinding
+caught by TLS certificate verification. Redirect-based SSRF blocked (webhook
+delivery does not follow redirects).
+
+### 5. Authorization bypass (8 attempts)
+
+The attacker probed every settings panel on a test workspace: billing, members,
+API keys, infrastructure, settings.
+
+**Result: All blocked** by Supabase Row Level Security (84 policies).
+
+### 6. Server Action tampering and input injection
+
+The attacker sent fake Server Action IDs (including `deadbeef...`), malformed
+JSON payloads, and tampered request headers.
+
+**Result: All blocked.** Server Action references are validated
+cryptographically. Malformed JSON is rejected by `JSON.parse()`.
+
+---
+
+## What held
+
+| Defense layer           | Attacks | Blocked | Score |
+| ----------------------- | ------- | ------- | ----- |
+| SSRF (webhook + API)    | 120+    | 120+    | 100%  |
+| Admin access control    | 125     | 125     | 100%  |
+| Authorization (RLS)     | 8       | 8       | 100%  |
+| Server Action integrity | 5       | 5       | 100%  |
+| Input validation        | 2       | 2       | 100%  |
+| Webhook URL validation  | 42      | 42      | 100%  |
+| PKCE auth flow          | 12      | 12      | 100%  |
+
+## What failed
+
+| Defense layer              | Attacks | Blocked | Score |
+| -------------------------- | ------- | ------- | ----- |
+| Signup rate limiting       | 30      | 0       | 0%    |
+| Email domain validation    | 246     | 0       | 0%    |
+| User metadata sanitization | 11+     | 0       | 0%    |
+| Email verification         | 246     | 0       | 0%    |
+
+---
+
+## Cross-reference with March 2026 pentest
+
+BabySea's [March 2026 white-box assessment](./2026-03-13-white-box-red-team-assessment.mdx)
+tested 300 attack vectors against the API layer. Result: 0 unexpected findings.
+
+This real-world incident validated those same API defenses (SSRF, RLS,
+authorization, webhook integrity) and exposed the untested surface: the
+signup flow.
+
+| Vector                  | March pentest | December incident | Same result? |
+| ----------------------- | ------------- | ----------------- | ------------ |
+| SSRF (private IPs)      | 30/30 blocked | 6/6 blocked       | Yes          |
+| SSRF (DNS rebinding)    | Blocked       | 24/24 blocked     | Yes          |
+| BOLA (cross-account)    | Blocked       | RLS blocked       | Yes          |
+| Input validation (Zod)  | 27/27 blocked | 2/2 blocked       | Yes          |
+| Signup rate limiting    | Not tested    | 0/30 blocked      | -            |
+| Email domain validation | Not tested    | 0/246 blocked     | -            |
+| User metadata injection | Not tested    | Metadata written  | -            |
+| Admin path traversal    | Not tested    | 125/125 blocked   | -            |
+
+---
+
+## Remediation (same day)
+
+All remediations were implemented and deployed within hours of detection.
+
+### Database triggers (all 3 regions)
+
+1. **Sanitize user metadata** - Strips privilege-escalation fields from
+   `raw_user_meta_data` on every INSERT and UPDATE. Fields stripped: `role`,
+   `admin`, `is_admin`, `is_super_admin`, `account_role`, `permissions`,
+   `scopes`, and others.
+
+2. **Block reserved domain signups** - Rejects email/password signup with
+   BabySea's own domains and 20 known disposable email domains. OAuth signup
+   with @babysea.ai is still allowed for team members via Google Workspace.
+
+3. **Signup audit log** - Records email domain and provider for every signup.
+   For anomaly detection (bulk signup spree monitoring).
+
+### Supabase auth configuration (all 3 regions)
+
+- **Email confirmation:** Enabled. New signups must click a verification link.
+- **CAPTCHA protection:** Enabled. Cloudflare Turnstile (invisible mode).
+  Supabase GoTrue validates the token server-side on every magic link request.
+
+### Application code
+
+- **CAPTCHA wired to auth pages.** The Turnstile site key was configured in
+  environment variables but never passed to the sign-in and sign-up components.
+  Fixed.
+- **Email domain blocklist.** Added Zod validation to every auth entry point
+  (magic link, OTP, password sign-in, password sign-up). Shared blocklist
+  module.
+
+### Attacker cleanup (all 3 regions)
+
+- 246 attacker accounts deleted
+- 3 attacker API keys deactivated
+- Injected metadata stripped from all remaining users
+- 3 attacker team accounts removed
+
+---
+
+## Post-remediation defense model
+
+An attacker attempting the same attack now faces four independent layers:
+
+| Layer | Defense                          | Blocks                                        |
+| ----- | -------------------------------- | --------------------------------------------- |
+| 1     | Client Zod validation            | Disposable + reserved email domains           |
+| 2     | Cloudflare Turnstile (invisible) | Automated signups, direct API calls, bots     |
+| 3     | Email confirmation               | Unverifiable email addresses                  |
+| 4     | Database triggers                | Blocked domains + stripped metadata injection |
+
+Each layer is independent. Bypassing one does not bypass the others.
+
+**Net effect:** Mass signup is impossible. One account per verified email,
+one at a time, with CAPTCHA. Each account is sandboxed by 84 RLS policies.
+
+---
+
+## Limitations
+
+This report covers one incident on one date. It does not certify the absence
+of all vulnerabilities. The remediation addresses the specific gaps exploited
+in this incident.
+
+The attacker's scope was limited to dashboard and signup surfaces. Deeper API
+exploitation (covered by the [March 2026 assessment](./2026-03-13-white-box-red-team-assessment.mdx))
+was not reattempted by this attacker.
+
+Future code changes, provider integrations, and feature additions may create
+new surfaces. Continuous testing is required.
+
+---
+
+## Data sources
+
+| Source        | Data collected                                     |
+| ------------- | -------------------------------------------------- |
+| Supabase (×3) | auth.users, accounts, api_keys, credit_ledger      |
+| Sentry        | 28 issues, 48 events, geolocation, user agent, JA4 |
+| Vercel        | 852 runtime log entries, 341 errors/warns          |
+
+---
+
+## Responsible disclosure
+
+BabySea maintains a responsible disclosure policy. If you believe you have
+found a security issue, report it through the channels listed in
+[security.txt](https://babysea.ai/.well-known/security.txt).
+
+---
+
+## Related
+
+- [March 2026 White-Box Red-Team Assessment](./2026-03-13-white-box-red-team-assessment.mdx)
+- [Blog: We ran 300 White-Box Attacks against BabySea before launch](https://babysea.ai/blog/we-ran-300-white-box-attacks-against-babysea-before-launch)
+- [Blog: A real attacker hit BabySea - here is what happened and what we did](https://babysea.ai/blog/a-real-attacker-hit-babysea-here-is-what-happened-and-what-we-did)
+- [BabySea Security](https://babysea.ai/security)
+- [BabySea Trust Center](https://trust.babysea.ai)

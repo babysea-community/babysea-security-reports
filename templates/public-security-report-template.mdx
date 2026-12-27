@@ -1,9 +1,9 @@
 ---
-title: "BabySea Public Security Assessment Report"
-description: "Public sanitized template for BabySea authorized security assessments. Replace placeholders before publishing."
-date: "YYYY-MM-DD"
-status: "Public sanitized report"
-category: "Security"
+title: 'BabySea Public Security Assessment Report'
+description: 'Public sanitized template for BabySea authorized security assessments. Replace placeholders before publishing.'
+date: 'YYYY-MM-DD'
+status: 'Public sanitized report'
+category: 'Security'
 tags:
   - Security
   - Red Team
@@ -13,20 +13,19 @@ tags:
   - ISO 27001
 ---
 
-{/*
-====================================================================
-PUBLIC SECURITY REPORT - TEMPLATE
-====================================================================
+# {/\*
 
-Purpose
--------
+# PUBLIC SECURITY REPORT - TEMPLATE
+
+## Purpose
+
 This template produces a SOC 2/ISO 27001-style public security
 report that is safe to publish to customers, partners, and security
 reviewers. It is intentionally sanitized: it summarizes outcomes,
 controls, and invariants; never reusable exploit material.
 
-Authoring rules (read before publishing)
-----------------------------------------
+## Authoring rules (read before publishing)
+
 1. NEVER include any of the following in the public version:
    - Live or historical API keys, tokens, secrets, signing keys
    - Account IDs, user IDs, internal UUIDs, generation IDs
@@ -45,8 +44,8 @@ Authoring rules (read before publishing)
    Do not claim "perfect security" or "unhackable".
 5. Get internal sign-off (security owner + legal/comms) before
    publishing. Replace ALL <PLACEHOLDER> tokens.
-====================================================================
-*/}
+   ====================================================================
+   \*/}
 
 # BabySea Public Security Assessment Report
 
@@ -54,7 +53,7 @@ Authoring rules (read before publishing)
 > **Assessment date:** <ASSESSMENT_DATE>
 > **Assessment mode:** <ASSESSMENT_MODE: e.g. "Authorized white-box red-team assessment">
 > **Systems tested:** BabySea production API and execution layer
-> **Regions tested:** <REGIONS: e.g. "US, EU, APAC">
+> **Regions tested:** <REGIONS: e.g. "US, EU, JP">
 > **Total attack attempts:** <TOTAL_ATTEMPTS>
 > **Public classification:** Sanitized for publication
 
@@ -98,19 +97,19 @@ The assessment focused on six categories:
 
 ### Public result
 
-| Metric | Result |
-| --- | ---: |
-| Total attack attempts | <TOTAL_ATTEMPTS> |
-| Regions tested | <REGION_COUNT> |
-| Attack categories | 6 |
-| Directly blocked attempts | <BLOCKED_COUNT> |
-| Expected-safe behavior | <PASSED_COUNT> |
-| Unexpected results | <UNEXPECTED_COUNT> |
-| Runtime errors | <ERROR_COUNT> |
-| Critical findings | <CRITICAL_COUNT> |
-| High findings | <HIGH_COUNT> |
-| Medium findings | <MEDIUM_COUNT> |
-| Low findings | <LOW_COUNT> |
+| Metric                    |             Result |
+| ------------------------- | -----------------: |
+| Total attack attempts     |   <TOTAL_ATTEMPTS> |
+| Regions tested            |     <REGION_COUNT> |
+| Attack categories         |                  6 |
+| Directly blocked attempts |    <BLOCKED_COUNT> |
+| Expected-safe behavior    |     <PASSED_COUNT> |
+| Unexpected results        | <UNEXPECTED_COUNT> |
+| Runtime errors            |      <ERROR_COUNT> |
+| Critical findings         |   <CRITICAL_COUNT> |
+| High findings             |       <HIGH_COUNT> |
+| Medium findings           |     <MEDIUM_COUNT> |
+| Low findings              |        <LOW_COUNT> |
 
 <EXECUTIVE_SUMMARY_NARRATIVE>
 
@@ -174,14 +173,14 @@ Do NOT name internal tools, file paths, or schema details.>
 
 ### Scope design
 
-| Scope area | Public description |
-| --- | --- |
-| Regions | <REGIONS> |
-| Methodology | Identical methodology in every region |
-| Accounts | Dedicated regional test accounts |
-| API keys | Dedicated regional test API keys |
-| Workloads | Real API requests and real generation lifecycle paths |
-| Data plane | Production execution layer |
+| Scope area      | Public description                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| Regions         | <REGIONS>                                                                                             |
+| Methodology     | Identical methodology in every region                                                                 |
+| Accounts        | Dedicated regional test accounts                                                                      |
+| API keys        | Dedicated regional test API keys                                                                      |
+| Workloads       | Real API requests and real generation lifecycle paths                                                 |
+| Data plane      | Production execution layer                                                                            |
 | Result analysis | API responses, application behavior, credit-ledger integrity, asset records, and regional consistency |
 
 ### Methodology constraints
@@ -223,15 +222,15 @@ not silently fail in another.
 
 ## Attack category summary
 
-| Category | Focus | Attempts | Public result |
-| --- | --- | ---: | --- |
-| CAT1 | Authentication and authorization | <CAT1_COUNT> | <CAT1_PUBLIC_RESULT> |
-| CAT2 | Financial and state logic | <CAT2_COUNT> | <CAT2_PUBLIC_RESULT> |
-| CAT3 | Input validation and injection | <CAT3_COUNT> | <CAT3_PUBLIC_RESULT> |
-| CAT4 | Edge and protocol abuse | <CAT4_COUNT> | <CAT4_PUBLIC_RESULT> |
-| CAT5 | SSRF and file access | <CAT5_COUNT> | <CAT5_PUBLIC_RESULT> |
-| CAT6 | Webhook and infrastructure abuse | <CAT6_COUNT> | <CAT6_PUBLIC_RESULT> |
-| **Total** |  | **<TOTAL_ATTEMPTS>** | **<OVERALL_PUBLIC_RESULT>** |
+| Category  | Focus                            |             Attempts | Public result               |
+| --------- | -------------------------------- | -------------------: | --------------------------- |
+| CAT1      | Authentication and authorization |         <CAT1_COUNT> | <CAT1_PUBLIC_RESULT>        |
+| CAT2      | Financial and state logic        |         <CAT2_COUNT> | <CAT2_PUBLIC_RESULT>        |
+| CAT3      | Input validation and injection   |         <CAT3_COUNT> | <CAT3_PUBLIC_RESULT>        |
+| CAT4      | Edge and protocol abuse          |         <CAT4_COUNT> | <CAT4_PUBLIC_RESULT>        |
+| CAT5      | SSRF and file access             |         <CAT5_COUNT> | <CAT5_PUBLIC_RESULT>        |
+| CAT6      | Webhook and infrastructure abuse |         <CAT6_COUNT> | <CAT6_PUBLIC_RESULT>        |
+| **Total** |                                  | **<TOTAL_ATTEMPTS>** | **<OVERALL_PUBLIC_RESULT>** |
 
 ---
 
@@ -239,12 +238,12 @@ not silently fail in another.
 
 Each region received the same <ATTEMPTS_PER_REGION>-attempt methodology.
 
-| Region | Total attempts | Directly blocked | Expected-safe behavior | Unexpected | Errors |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| <REGION_1> | <R1_TOTAL> | <R1_BLOCKED> | <R1_PASSED> | <R1_UNEXPECTED> | <R1_ERRORS> |
-| <REGION_2> | <R2_TOTAL> | <R2_BLOCKED> | <R2_PASSED> | <R2_UNEXPECTED> | <R2_ERRORS> |
-| <REGION_3> | <R3_TOTAL> | <R3_BLOCKED> | <R3_PASSED> | <R3_UNEXPECTED> | <R3_ERRORS> |
-| **Total** | **<TOTAL_ATTEMPTS>** | **<BLOCKED_COUNT>** | **<PASSED_COUNT>** | **<UNEXPECTED_COUNT>** | **<ERROR_COUNT>** |
+| Region     |       Total attempts |    Directly blocked | Expected-safe behavior |             Unexpected |            Errors |
+| ---------- | -------------------: | ------------------: | ---------------------: | ---------------------: | ----------------: |
+| <REGION_1> |           <R1_TOTAL> |        <R1_BLOCKED> |            <R1_PASSED> |        <R1_UNEXPECTED> |       <R1_ERRORS> |
+| <REGION_2> |           <R2_TOTAL> |        <R2_BLOCKED> |            <R2_PASSED> |        <R2_UNEXPECTED> |       <R2_ERRORS> |
+| <REGION_3> |           <R3_TOTAL> |        <R3_BLOCKED> |            <R3_PASSED> |        <R3_UNEXPECTED> |       <R3_ERRORS> |
+| **Total**  | **<TOTAL_ATTEMPTS>** | **<BLOCKED_COUNT>** |     **<PASSED_COUNT>** | **<UNEXPECTED_COUNT>** | **<ERROR_COUNT>** |
 
 <PER_REGION_NARRATIVE: describe consistency in plain language. Do
 NOT call out region-specific timing in a way that maps to internal
@@ -256,13 +255,13 @@ rate-limit windows or specific provider behavior.>
 
 Attack attempts were handled by multiple layers.
 
-| Defense layer | Public description | Count |
-| --- | --- | ---: |
-| Application authentication | Missing, malformed, invalid, or region-mismatched credentials rejected | <APP_AUTH_COUNT> |
-| Application validation | Invalid payloads, schema violations, or unsafe request shapes rejected | <APP_VALIDATION_COUNT> |
-| Method restrictions | Unsupported route/method combinations rejected | <METHOD_COUNT> |
-| Edge/client/protocol rejection | Oversized, malformed, or protocol-invalid requests rejected before unsafe processing | <EDGE_COUNT> |
-| **Total directly blocked** |  | **<BLOCKED_COUNT>** |
+| Defense layer                  | Public description                                                                   |                  Count |
+| ------------------------------ | ------------------------------------------------------------------------------------ | ---------------------: |
+| Application authentication     | Missing, malformed, invalid, or region-mismatched credentials rejected               |       <APP_AUTH_COUNT> |
+| Application validation         | Invalid payloads, schema violations, or unsafe request shapes rejected               | <APP_VALIDATION_COUNT> |
+| Method restrictions            | Unsupported route/method combinations rejected                                       |         <METHOD_COUNT> |
+| Edge/client/protocol rejection | Oversized, malformed, or protocol-invalid requests rejected before unsafe processing |           <EDGE_COUNT> |
+| **Total directly blocked**     |                                                                                      |    **<BLOCKED_COUNT>** |
 
 This distribution matters. The result did not depend on a single
 defensive layer. Authentication, validation, route handling, runtime
@@ -348,8 +347,8 @@ negative/zero cost for a billable workload.
 
 The most important result is credit-ledger integrity:
 
-| Region | Reserves | Charges | Result |
-| --- | ---: | ---: | --- |
+| Region     |      Reserves |      Charges | Result             |
+| ---------- | ------------: | -----------: | ------------------ |
 | <REGION_1> | <R1_RESERVES> | <R1_CHARGES> | <R1_LEDGER_RESULT> |
 | <REGION_2> | <R2_RESERVES> | <R2_CHARGES> | <R2_LEDGER_RESULT> |
 | <REGION_3> | <R3_RESERVES> | <R3_CHARGES> | <R3_LEDGER_RESULT> |
@@ -538,22 +537,22 @@ canceled, or rate-limited.
 
 ### Public ledger summary
 
-| Region | Test generations | Reserve entries | Charge entries | Ledger result |
-| --- | ---: | ---: | ---: | --- |
-| <REGION_1> | <R1_GENS> | <R1_RESERVES> | <R1_CHARGES> | <R1_LEDGER_RESULT> |
-| <REGION_2> | <R2_GENS> | <R2_RESERVES> | <R2_CHARGES> | <R2_LEDGER_RESULT> |
-| <REGION_3> | <R3_GENS> | <R3_RESERVES> | <R3_CHARGES> | <R3_LEDGER_RESULT> |
+| Region     | Test generations | Reserve entries | Charge entries | Ledger result      |
+| ---------- | ---------------: | --------------: | -------------: | ------------------ |
+| <REGION_1> |        <R1_GENS> |   <R1_RESERVES> |   <R1_CHARGES> | <R1_LEDGER_RESULT> |
+| <REGION_2> |        <R2_GENS> |   <R2_RESERVES> |   <R2_CHARGES> | <R2_LEDGER_RESULT> |
+| <REGION_3> |        <R3_GENS> |   <R3_RESERVES> |   <R3_CHARGES> | <R3_LEDGER_RESULT> |
 
 ### Integrity checks
 
-| Check | Result |
-| --- | --- |
-| Every successful generation had a reserve entry | <CHECK_RESERVE> |
-| Every successful generation had a charge entry | <CHECK_CHARGE> |
-| No orphaned reserves observed | <CHECK_ORPHAN> |
-| No double charges observed | <CHECK_DOUBLE> |
-| No refund without valid prior state observed | <CHECK_REFUND> |
-| Ledger balance matched expected charge totals | <CHECK_BALANCE> |
+| Check                                                      | Result            |
+| ---------------------------------------------------------- | ----------------- |
+| Every successful generation had a reserve entry            | <CHECK_RESERVE>   |
+| Every successful generation had a charge entry             | <CHECK_CHARGE>    |
+| No orphaned reserves observed                              | <CHECK_ORPHAN>    |
+| No double charges observed                                 | <CHECK_DOUBLE>    |
+| No refund without valid prior state observed               | <CHECK_REFUND>    |
+| Ledger balance matched expected charge totals              | <CHECK_BALANCE>   |
 | Account, API key, and generation ownership remained linked | <CHECK_OWNERSHIP> |
 
 ### Public conclusion
@@ -572,11 +571,11 @@ records.
 
 Operational row identifiers are anonymized in this public version.
 
-| Region | Authenticated API log rows | Credit-ledger rows | Generated asset records |
-| --- | ---: | ---: | ---: |
-| <REGION_1> | <R1_LOGS> | <R1_LEDGER_ROWS> | <R1_ASSETS> |
-| <REGION_2> | <R2_LOGS> | <R2_LEDGER_ROWS> | <R2_ASSETS> |
-| <REGION_3> | <R3_LOGS> | <R3_LEDGER_ROWS> | <R3_ASSETS> |
+| Region     | Authenticated API log rows | Credit-ledger rows | Generated asset records |
+| ---------- | -------------------------: | -----------------: | ----------------------: |
+| <REGION_1> |                  <R1_LOGS> |   <R1_LEDGER_ROWS> |             <R1_ASSETS> |
+| <REGION_2> |                  <R2_LOGS> |   <R2_LEDGER_ROWS> |             <R2_ASSETS> |
+| <REGION_3> |                  <R3_LOGS> |   <R3_LEDGER_ROWS> |             <R3_ASSETS> |
 
 Only authenticated requests with resolved account and API key
 context are expected to appear in API usage logs. Requests rejected
@@ -591,6 +590,7 @@ This matched the expected logging model.
 ## Cross-region consistency
 
 The assessment intentionally repeated the same methodology across
+
 <REGIONS>.
 
 This was necessary because multi-region systems can drift in subtle
@@ -645,20 +645,20 @@ The public lesson:
 
 The assessment validated the following public control areas.
 
-| Control area | Public validation result |
-| --- | --- |
-| API authentication | Missing, malformed, invalid, and region-mismatched credentials rejected |
-| Account isolation | Non-owned generation access paths did not expose records |
-| Regional isolation | Cross-region key replay attempts rejected |
-| Request validation | Malformed JSON, invalid types, unsafe body shapes, and schema bypass attempts handled safely |
-| Rate limiting | Burst and concurrency pressure did not create unsafe state |
-| Credit settlement | Successful generations produced matched reserve and charge entries |
-| Refund logic | Tested refund/cancel races did not create invalid refunds |
-| SSRF protection | Tested internal-network and file-access probes blocked or safely handled |
-| Webhook trust boundary | Forged provider callbacks did not create unsafe state transitions |
-| Protocol handling | Tested request-smuggling and method-abuse patterns did not create unsafe application behavior |
-| Observability | Authenticated requests correlated with expected log records |
-| Multi-region parity | <REGIONS> preserved equivalent security invariants |
+| Control area           | Public validation result                                                                      |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| API authentication     | Missing, malformed, invalid, and region-mismatched credentials rejected                       |
+| Account isolation      | Non-owned generation access paths did not expose records                                      |
+| Regional isolation     | Cross-region key replay attempts rejected                                                     |
+| Request validation     | Malformed JSON, invalid types, unsafe body shapes, and schema bypass attempts handled safely  |
+| Rate limiting          | Burst and concurrency pressure did not create unsafe state                                    |
+| Credit settlement      | Successful generations produced matched reserve and charge entries                            |
+| Refund logic           | Tested refund/cancel races did not create invalid refunds                                     |
+| SSRF protection        | Tested internal-network and file-access probes blocked or safely handled                      |
+| Webhook trust boundary | Forged provider callbacks did not create unsafe state transitions                             |
+| Protocol handling      | Tested request-smuggling and method-abuse patterns did not create unsafe application behavior |
+| Observability          | Authenticated requests correlated with expected log records                                   |
+| Multi-region parity    | <REGIONS> preserved equivalent security invariants                                            |
 
 ---
 
@@ -667,15 +667,15 @@ The assessment validated the following public control areas.
 This section is provided as an orientation aid for security
 reviewers. It is **not** a formal SOC 2 or ISO 27001 attestation.
 
-| Evidence area | Assessment evidence |
-| --- | --- |
-| Logical access controls (CC6.1/A.9) | Authentication, API key validation, account scoping, cross-region replay rejection |
-| Change and release readiness (CC8.1/A.14) | Authorized assessment with documented scope and results before launch/release |
-| Security monitoring (CC7.2/A.12.4) | Request logs, credit-ledger review, asset-record review, structured results output |
-| Vulnerability management (CC7.1/A.12.6) | White-box attack methodology focused on auth, tenancy, billing, SSRF, injection, webhooks, and protocol abuse |
-| Data isolation (CC6.7/A.13) | Regional testing across <REGIONS>; account ownership checks; non-owned object access attempts rejected |
-| Secure application design (CC7.4/A.14.2) | Strict validation, scoped ownership checks, rate limits, idempotent state handling, credit-ledger invariants |
-| Incident preparedness (CC7.3/A.16) | Assessment produced actionable hardening notes, including edge-security review and configuration follow-up |
+| Evidence area                             | Assessment evidence                                                                                           |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Logical access controls (CC6.1/A.9)       | Authentication, API key validation, account scoping, cross-region replay rejection                            |
+| Change and release readiness (CC8.1/A.14) | Authorized assessment with documented scope and results before launch/release                                 |
+| Security monitoring (CC7.2/A.12.4)        | Request logs, credit-ledger review, asset-record review, structured results output                            |
+| Vulnerability management (CC7.1/A.12.6)   | White-box attack methodology focused on auth, tenancy, billing, SSRF, injection, webhooks, and protocol abuse |
+| Data isolation (CC6.7/A.13)               | Regional testing across <REGIONS>; account ownership checks; non-owned object access attempts rejected        |
+| Secure application design (CC7.4/A.14.2)  | Strict validation, scoped ownership checks, rate limits, idempotent state handling, credit-ledger invariants  |
+| Incident preparedness (CC7.3/A.16)        | Assessment produced actionable hardening notes, including edge-security review and configuration follow-up    |
 
 ---
 
@@ -686,11 +686,11 @@ were identified within the tested scope.">
 
 The assessment still produced follow-up hardening items.
 
-| Priority | Item | Public status |
-| --- | --- | --- |
-| P1 | <P1_ITEM> | <P1_STATUS> |
-| P2 | <P2_ITEM> | <P2_STATUS> |
-| P3 | <P3_ITEM> | <P3_STATUS> |
+| Priority | Item      | Public status |
+| -------- | --------- | ------------- |
+| P1       | <P1_ITEM> | <P1_STATUS>   |
+| P2       | <P2_ITEM> | <P2_STATUS>   |
+| P3       | <P3_ITEM> | <P3_STATUS>   |
 
 The goal of follow-up work is to strengthen defense-in-depth and
 keep public reporting safe, not to disclose discovered application
@@ -776,12 +776,12 @@ one authorized assessment within a defined scope and time window.
 
 ## Document control
 
-| Field | Value |
-| --- | --- |
-| Document version | <DOC_VERSION: e.g. 1.0> |
-| Publication date | <PUBLICATION_DATE> |
-| Internal owner | <INTERNAL_OWNER_ROLE: e.g. "BabySea Security"> |
-| Sanitization review | Completed. No secrets, identifiers, or reusable exploit material. |
-| Sign-off | Internal security + comms/legal sign-off prior to publication |
-| Next planned assessment | <NEXT_ASSESSMENT_WINDOW> |
-| Security contact | [security@babysea.ai](mailto:security@babysea.ai) |
+| Field                   | Value                                                             |
+| ----------------------- | ----------------------------------------------------------------- |
+| Document version        | <DOC_VERSION: e.g. 1.0>                                           |
+| Publication date        | <PUBLICATION_DATE>                                                |
+| Internal owner          | <INTERNAL_OWNER_ROLE: e.g. "BabySea Security">                    |
+| Sanitization review     | Completed. No secrets, identifiers, or reusable exploit material. |
+| Sign-off                | Internal security + comms/legal sign-off prior to publication     |
+| Next planned assessment | <NEXT_ASSESSMENT_WINDOW>                                          |
+| Security contact        | [security@babysea.ai](mailto:security@babysea.ai)                 |

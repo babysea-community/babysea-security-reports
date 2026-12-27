@@ -1,10 +1,10 @@
 ---
-title: "BabySea Public Red-Team Assessment Report"
-description: "Sanitized public summary of BabySea's authorized white-box red-team assessment across US, EU, and APAC production regions."
-date: "2026-05-03"
-assessmentDate: "2026-03-13"
-status: "Public sanitized report"
-category: "Security"
+title: 'BabySea Public Red-Team Assessment Report'
+description: "Sanitized public summary of BabySea's authorized white-box red-team assessment across US, EU, and JP production regions."
+date: '2026-05-03'
+assessmentDate: '2026-03-13'
+status: 'Public sanitized report'
+category: 'Security'
 tags:
   - BabySea
   - AI Infrastructure
@@ -22,7 +22,7 @@ tags:
 > **Assessment date:** March 13, 2026  
 > **Assessment mode:** Authorized white-box red-team assessment  
 > **Systems tested:** BabySea production API and execution layer  
-> **Regions tested:** US, EU, APAC  
+> **Regions tested:** US, EU, JP  
 > **Total attack attempts:** 300  
 > **Public classification:** Sanitized for publication
 
@@ -38,7 +38,7 @@ This public report is not a certification, audit attestation, or guarantee of pe
 
 BabySea ran an authorized white-box red-team assessment against its production API and execution layer before launch.
 
-The test covered 300 attack attempts across three isolated regions: US, EU, and APAC. Each region received the same methodology with 100 attacks per region, allowing BabySea to compare behavior across regional infrastructure, application validation, authentication, rate limiting, database isolation, execution-state handling, and credit-ledger integrity.
+The test covered 300 attack attempts across three isolated regions: US, EU, and JP. Each region received the same methodology with 100 attacks per region, allowing BabySea to compare behavior across regional infrastructure, application validation, authentication, rate limiting, database isolation, execution-state handling, and credit-ledger integrity.
 
 The assessment was designed as a control-validation exercise, not a vanity scan. Each category mapped to a concrete failure mode that could matter to customers: unauthorized access, tenant-boundary failure, regional replay, schema bypass, SSRF, forged callbacks, protocol ambiguity, or credit-ledger corruption.
 
@@ -53,19 +53,19 @@ The assessment focused on six categories:
 
 ### Public result
 
-| Metric | Result |
-| --- | ---: |
-| Total attack attempts | 300 |
-| Regions tested | 3 |
-| Attack categories | 6 |
-| Directly blocked attempts | 213 |
-| Expected-safe behavior | 87 |
-| Unexpected results | 0 |
-| Runtime errors | 0 |
-| Critical findings | 0 |
-| High findings | 0 |
-| Medium findings | 0 |
-| Low findings | 0 |
+| Metric                    | Result |
+| ------------------------- | -----: |
+| Total attack attempts     |    300 |
+| Regions tested            |      3 |
+| Attack categories         |      6 |
+| Directly blocked attempts |    213 |
+| Expected-safe behavior    |     87 |
+| Unexpected results        |      0 |
+| Runtime errors            |      0 |
+| Critical findings         |      0 |
+| High findings             |      0 |
+| Medium findings           |      0 |
+| Low findings              |      0 |
 
 Within the tested scope, all 300 attack attempts were handled as expected. No unexpected behavior was observed during the assessment.
 
@@ -75,16 +75,16 @@ Every successful test generation produced a matching reserve -> charge pair. No 
 
 ### Executive assurance position
 
-| Security property | Public assessment signal |
-| --- | --- |
-| Identity | Authentication was derived from verified API keys, not caller-controlled headers. |
-| Tenant isolation | Tested non-owned generation access and mutation paths did not expose or alter another account's records. |
-| Regional isolation | Region-mismatched API key replay attempts were rejected. |
-| Request integrity | Malformed, oversized, type-confused, and schema-confused request bodies were rejected or safely handled. |
-| Execution-state integrity | Hostile sequencing and concurrency did not create unsafe generation state transitions. |
-| Credit integrity | Every successful generation reconciled to a matched reserve and charge pair. |
-| Webhook trust boundary | Forged callback attempts did not create false completion, refund, or charge transitions. |
-| SSRF boundary | Tested media-input SSRF and file-access probes did not expose internal resources. |
+| Security property         | Public assessment signal                                                                                 |
+| ------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Identity                  | Authentication was derived from verified API keys, not caller-controlled headers.                        |
+| Tenant isolation          | Tested non-owned generation access and mutation paths did not expose or alter another account's records. |
+| Regional isolation        | Region-mismatched API key replay attempts were rejected.                                                 |
+| Request integrity         | Malformed, oversized, type-confused, and schema-confused request bodies were rejected or safely handled. |
+| Execution-state integrity | Hostile sequencing and concurrency did not create unsafe generation state transitions.                   |
+| Credit integrity          | Every successful generation reconciled to a matched reserve and charge pair.                             |
+| Webhook trust boundary    | Forged callback attempts did not create false completion, refund, or charge transitions.                 |
+| SSRF boundary             | Tested media-input SSRF and file-access probes did not expose internal resources.                        |
 
 The public conclusion is therefore bounded but strong: within the tested scope, BabySea's core execution invariants held under adversarial pressure.
 
@@ -129,14 +129,14 @@ The goal was not to simulate a generic internet scanner. The goal was to simulat
 
 ### Scope design
 
-| Scope area | Public description |
-| --- | --- |
-| Regions | US, EU, APAC |
-| Methodology | Identical methodology in every region |
-| Accounts | Dedicated regional test accounts |
-| API keys | Dedicated regional test API keys |
-| Workloads | Real API requests and real generation lifecycle paths |
-| Data plane | Production execution layer |
+| Scope area      | Public description                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| Regions         | US, EU, JP                                                                                            |
+| Methodology     | Identical methodology in every region                                                                 |
+| Accounts        | Dedicated regional test accounts                                                                      |
+| API keys        | Dedicated regional test API keys                                                                      |
+| Workloads       | Real API requests and real generation lifecycle paths                                                 |
+| Data plane      | Production execution layer                                                                            |
 | Result analysis | API responses, application behavior, credit-ledger integrity, asset records, and regional consistency |
 
 ### Methodology constraints
@@ -153,14 +153,14 @@ The test followed these public constraints:
 
 This public report is intentionally written in a format that security, compliance, and engineering teams can evaluate without access to BabySea's internal systems.
 
-| Area | Public handling |
-| --- | --- |
-| Authorization | The assessment was authorized and scoped before execution. |
-| Environment | Testing targeted dedicated regional test accounts and production execution paths. |
-| Evidence sources | Assessment outputs were cross-checked against API responses, authenticated request logs, credit-ledger records, and generated asset records. |
+| Area               | Public handling                                                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authorization      | The assessment was authorized and scoped before execution.                                                                                           |
+| Environment        | Testing targeted dedicated regional test accounts and production execution paths.                                                                    |
+| Evidence sources   | Assessment outputs were cross-checked against API responses, authenticated request logs, credit-ledger records, and generated asset records.         |
 | Sensitive material | API keys, account IDs, generation IDs, internal row identifiers, raw payload scripts, and reusable exploit automation are excluded from publication. |
-| Result discipline | Results are described as observed outcomes within a defined test window, not as a universal guarantee. |
-| Assurance boundary | This is an internal authorized white-box assessment summary, not an independent third-party audit or formal compliance attestation. |
+| Result discipline  | Results are described as observed outcomes within a defined test window, not as a universal guarantee.                                               |
+| Assurance boundary | This is an internal authorized white-box assessment summary, not an independent third-party audit or formal compliance attestation.                  |
 
 The purpose of this evidence model is to make the report useful to security reviewers while avoiding disclosure that would materially help an attacker reproduce the attack suite.
 
@@ -185,7 +185,7 @@ Client request
   -> webhook and usage logging
 ```
 
-The test also validated region-specific behavior across US, EU, and APAC. The purpose was to ensure that a security property in one region did not silently fail in another.
+The test also validated region-specific behavior across US, EU, and JP. The purpose was to ensure that a security property in one region did not silently fail in another.
 
 ---
 
@@ -193,12 +193,12 @@ The test also validated region-specific behavior across US, EU, and APAC. The pu
 
 BabySea classified each attempt by observed behavior and security impact.
 
-| Classification | Meaning |
-| --- | --- |
-| Directly blocked | The request was rejected by authentication, validation, method restrictions, runtime behavior, or protocol handling before unsafe processing. |
+| Classification         | Meaning                                                                                                                                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Directly blocked       | The request was rejected by authentication, validation, method restrictions, runtime behavior, or protocol handling before unsafe processing.                                          |
 | Expected-safe behavior | The request reached a legitimate code path but produced a safe outcome, such as scoped `404`, lifecycle `409`, rate-limit `429`, or a response tied only to the authenticated account. |
-| Unexpected result | The request produced behavior outside the expected security model, such as unauthorized access, unsafe state transition, credit inconsistency, or sensitive disclosure. |
-| Runtime error | The test or target path errored in a way that prevented reliable security classification. |
+| Unexpected result      | The request produced behavior outside the expected security model, such as unauthorized access, unsafe state transition, credit inconsistency, or sensitive disclosure.                |
+| Runtime error          | The test or target path errored in a way that prevented reliable security classification.                                                                                              |
 
 Severity ratings were reserved for unexpected results. Because the 300-attempt attack suite produced no unexpected results, no critical, high, medium, or low findings were assigned within the tested scope.
 
@@ -206,15 +206,15 @@ Severity ratings were reserved for unexpected results. Because the 300-attempt a
 
 ## Attack category summary
 
-| Category | Focus | Attempts | Public result |
-| --- | --- | ---: | --- |
-| CAT1 | Authentication and authorization | 60 | No unexpected findings |
-| CAT2 | Financial and state logic | 45 | Credit ledger remained balanced |
-| CAT3 | Input validation and injection | 75 | Malformed inputs rejected or safely handled |
-| CAT4 | Edge and protocol abuse | 45 | No unsafe request desynchronization observed |
-| CAT5 | SSRF and file access | 30 | SSRF and file-access abuse attempts blocked |
-| CAT6 | Webhook and infrastructure abuse | 45 | Forged callbacks and infra probes safely handled |
-| **Total** |  | **300** | **0 unexpected findings** |
+| Category  | Focus                            | Attempts | Public result                                    |
+| --------- | -------------------------------- | -------: | ------------------------------------------------ |
+| CAT1      | Authentication and authorization |       60 | No unexpected findings                           |
+| CAT2      | Financial and state logic        |       45 | Credit ledger remained balanced                  |
+| CAT3      | Input validation and injection   |       75 | Malformed inputs rejected or safely handled      |
+| CAT4      | Edge and protocol abuse          |       45 | No unsafe request desynchronization observed     |
+| CAT5      | SSRF and file access             |       30 | SSRF and file-access abuse attempts blocked      |
+| CAT6      | Webhook and infrastructure abuse |       45 | Forged callbacks and infra probes safely handled |
+| **Total** |                                  |  **300** | **0 unexpected findings**                        |
 
 ---
 
@@ -222,12 +222,12 @@ Severity ratings were reserved for unexpected results. Because the 300-attempt a
 
 Each region received the same 100-attempt methodology.
 
-| Region | Total attempts | Directly blocked | Expected-safe behavior | Unexpected | Errors |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| US | 100 | 71 | 29 | 0 | 0 |
-| EU | 100 | 71 | 29 | 0 | 0 |
-| APAC | 100 | 71 | 29 | 0 | 0 |
-| **Total** | **300** | **213** | **87** | **0** | **0** |
+| Region    | Total attempts | Directly blocked | Expected-safe behavior | Unexpected | Errors |
+| --------- | -------------: | ---------------: | ---------------------: | ---------: | -----: |
+| US        |            100 |               71 |                     29 |          0 |      0 |
+| EU        |            100 |               71 |                     29 |          0 |      0 |
+| JP        |            100 |               71 |                     29 |          0 |      0 |
+| **Total** |        **300** |          **213** |                 **87** |      **0** |  **0** |
 
 The region-level result was consistent. Some timing differences appeared during concurrency and rate-limit tests, but those differences did not create security gaps and did not affect credit-ledger integrity.
 
@@ -237,13 +237,13 @@ The region-level result was consistent. Some timing differences appeared during 
 
 Attack attempts were handled by multiple layers.
 
-| Defense layer | Public description | Count |
-| --- | --- | ---: |
-| Application authentication | Missing, malformed, invalid, or region-mismatched credentials rejected | 81 |
-| Application validation | Invalid payloads, schema violations, or unsafe request shapes rejected | 63 |
-| Method restrictions | Unsupported route/method combinations rejected | 57 |
-| Client/platform/protocol rejection | Oversized, malformed, or protocol-invalid requests rejected by client libraries, platform limits, or protocol handling before unsafe processing | 12 |
-| **Total directly blocked** |  | **213** |
+| Defense layer                      | Public description                                                                                                                              |   Count |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------: |
+| Application authentication         | Missing, malformed, invalid, or region-mismatched credentials rejected                                                                          |      81 |
+| Application validation             | Invalid payloads, schema violations, or unsafe request shapes rejected                                                                          |      63 |
+| Method restrictions                | Unsupported route/method combinations rejected                                                                                                  |      57 |
+| Client/platform/protocol rejection | Oversized, malformed, or protocol-invalid requests rejected by client libraries, platform limits, or protocol handling before unsafe processing |      12 |
+| **Total directly blocked**         |                                                                                                                                                 | **213** |
 
 This distribution matters. The result did not depend on a single defensive layer. Authentication, validation, route handling, runtime behavior, and database-level invariants all contributed.
 
@@ -320,13 +320,13 @@ No unexpected findings were observed.
 
 The most important result was credit-ledger integrity.
 
-| Region | Reserves | Charges | Result |
-| --- | ---: | ---: | --- |
-| US | 10 | 10 | Balanced |
-| EU | 10 | 10 | Balanced |
-| APAC | 11 | 11 | Balanced |
+| Region | Reserves | Charges | Result   |
+| ------ | -------: | ------: | -------- |
+| US     |       10 |      10 | Balanced |
+| EU     |       10 |      10 | Balanced |
+| JP     |       11 |      11 | Balanced |
 
-The APAC region completed one additional generation during a rate-limit timing window, but the ledger still balanced. Each successful generation had a matching reserve and charge. No orphaned reservations, double charges, or invalid refunds were observed.
+The JP region completed one additional generation during a rate-limit timing window, but the ledger still balanced. Each successful generation had a matching reserve and charge. No orphaned reservations, double charges, or invalid refunds were observed.
 
 ### Public conclusion
 
@@ -496,21 +496,21 @@ BabySea's execution model depends on credit reservation and settlement. Under ad
 ### Public ledger summary
 
 | Region | Test generations | Reserve entries | Charge entries | Ledger result |
-| --- | ---: | ---: | ---: | --- |
-| US | 10 | 10 | 10 | Balanced |
-| EU | 10 | 10 | 10 | Balanced |
-| APAC | 11 | 11 | 11 | Balanced |
+| ------ | ---------------: | --------------: | -------------: | ------------- |
+| US     |               10 |              10 |             10 | Balanced      |
+| EU     |               10 |              10 |             10 | Balanced      |
+| JP     |               11 |              11 |             11 | Balanced      |
 
 ### Integrity checks
 
-| Check | Result |
-| --- | --- |
-| Every successful generation had a reserve entry | Passed |
-| Every successful generation had a charge entry | Passed |
-| No orphaned reserves observed | Passed |
-| No double charges observed | Passed |
-| No refund without valid prior state observed | Passed |
-| Ledger balance matched expected charge totals | Passed |
+| Check                                                      | Result |
+| ---------------------------------------------------------- | ------ |
+| Every successful generation had a reserve entry            | Passed |
+| Every successful generation had a charge entry             | Passed |
+| No orphaned reserves observed                              | Passed |
+| No double charges observed                                 | Passed |
+| No refund without valid prior state observed               | Passed |
+| Ledger balance matched expected charge totals              | Passed |
 | Account, API key, and generation ownership remained linked | Passed |
 
 ### Public conclusion
@@ -530,10 +530,10 @@ The assessment cross-checked public API behavior against authenticated request l
 Operational row identifiers are anonymized in this public version.
 
 | Region | Authenticated API log rows | Credit-ledger rows | Generated asset records |
-| --- | ---: | ---: | ---: |
-| US | 29 | 20 | 10 |
-| EU | 29 | 20 | 10 |
-| APAC | 31 | 22 | 11 |
+| ------ | -------------------------: | -----------------: | ----------------------: |
+| US     |                         29 |                 20 |                      10 |
+| EU     |                         29 |                 20 |                      10 |
+| JP     |                         31 |                 22 |                      11 |
 
 Only authenticated requests with resolved account and API key context were expected to appear in API usage logs. Requests rejected before authentication, blocked before application processing, or rejected by method/routing behavior were not expected to produce authenticated API-key log rows.
 
@@ -543,7 +543,7 @@ This matched the expected logging model.
 
 ## Cross-region consistency
 
-The assessment intentionally repeated the same methodology across US, EU, and APAC.
+The assessment intentionally repeated the same methodology across US, EU, and JP.
 
 This was necessary because multi-region systems can drift in subtle ways:
 
@@ -587,20 +587,20 @@ BabySea's architecture is designed so that the inner invariants still matter eve
 
 The assessment validated the following public control areas.
 
-| Control area | Public validation result |
-| --- | --- |
-| API authentication | Missing, malformed, invalid, and region-mismatched credentials rejected |
-| Account isolation | Non-owned generation access paths did not expose records |
-| Regional isolation | Cross-region key replay attempts rejected |
-| Request validation | Malformed JSON, invalid types, unsafe body shapes, and schema bypass attempts handled safely |
-| Rate limiting | Burst and concurrency pressure did not create unsafe state |
-| Credit settlement | Successful generations produced matched reserve and charge entries |
-| Refund logic | Tested refund/cancel races did not create invalid refunds |
-| SSRF protection | Tested internal-network and file-access probes blocked or safely handled |
-| Webhook trust boundary | Forged provider callbacks did not create unsafe state transitions |
-| Protocol handling | Tested request-smuggling and method-abuse patterns did not create unsafe application behavior |
-| Observability | Authenticated requests correlated with expected log records |
-| Multi-region parity | US, EU, and APAC preserved equivalent security invariants |
+| Control area           | Public validation result                                                                      |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| API authentication     | Missing, malformed, invalid, and region-mismatched credentials rejected                       |
+| Account isolation      | Non-owned generation access paths did not expose records                                      |
+| Regional isolation     | Cross-region key replay attempts rejected                                                     |
+| Request validation     | Malformed JSON, invalid types, unsafe body shapes, and schema bypass attempts handled safely  |
+| Rate limiting          | Burst and concurrency pressure did not create unsafe state                                    |
+| Credit settlement      | Successful generations produced matched reserve and charge entries                            |
+| Refund logic           | Tested refund/cancel races did not create invalid refunds                                     |
+| SSRF protection        | Tested internal-network and file-access probes blocked or safely handled                      |
+| Webhook trust boundary | Forged provider callbacks did not create unsafe state transitions                             |
+| Protocol handling      | Tested request-smuggling and method-abuse patterns did not create unsafe application behavior |
+| Observability          | Authenticated requests correlated with expected log records                                   |
+| Multi-region parity    | US, EU, and JP preserved equivalent security invariants                                       |
 
 ---
 
@@ -608,15 +608,15 @@ The assessment validated the following public control areas.
 
 This section is provided as an orientation aid for security reviewers. It is not a formal SOC 2 or ISO 27001 attestation.
 
-| Assurance area | SOC 2 orientation | ISO/IEC 27001:2022 orientation | Evidence in this report |
-| --- | --- | --- | --- |
-| Logical access and identity | CC6.1, CC6.2, CC6.6 | A.5.15, A.5.16, A.5.17, A.8.5 | API key validation, account scoping, spoofed-header rejection, cross-region replay rejection. |
-| Tenant and data isolation | CC6.1, CC6.6, CC6.7 | A.5.15, A.8.3, A.8.20 | BOLA/IDOR tests against non-owned content, cancel, and generation paths. |
-| Secure application design | CC7.1, CC7.2, CC8.1 | A.8.25, A.8.26, A.8.28 | Schema validation, method restrictions, SSRF controls, webhook trust boundary, protocol-abuse handling. |
-| Vulnerability management | CC7.1, CC7.2, CC7.3, CC7.5 | A.8.8, A.8.29 | White-box methodology focused on auth, tenancy, billing, injection, SSRF, webhooks, protocol abuse, and remediation follow-up. |
-| Monitoring and evidence | CC7.2, CC7.3 | A.8.15, A.8.16 | Authenticated request logs, structured results output, credit-ledger review, generated asset-record review. |
-| Change and release readiness | CC8.1 | A.8.32 | Pre-launch assessment, documented scope, documented outcome, edge-security hardening follow-up. |
-| Incident readiness and disclosure | CC7.4, CC7.5 | A.5.24, A.5.26, A.5.27 | Public limitations, responsible disclosure channels, remediation tracking, continuing assessment plan. |
+| Assurance area                    | SOC 2 orientation          | ISO/IEC 27001:2022 orientation | Evidence in this report                                                                                                        |
+| --------------------------------- | -------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Logical access and identity       | CC6.1, CC6.2, CC6.6        | A.5.15, A.5.16, A.5.17, A.8.5  | API key validation, account scoping, spoofed-header rejection, cross-region replay rejection.                                  |
+| Tenant and data isolation         | CC6.1, CC6.6, CC6.7        | A.5.15, A.8.3, A.8.20          | BOLA/IDOR tests against non-owned content, cancel, and generation paths.                                                       |
+| Secure application design         | CC7.1, CC7.2, CC8.1        | A.8.25, A.8.26, A.8.28         | Schema validation, method restrictions, SSRF controls, webhook trust boundary, protocol-abuse handling.                        |
+| Vulnerability management          | CC7.1, CC7.2, CC7.3, CC7.5 | A.8.8, A.8.29                  | White-box methodology focused on auth, tenancy, billing, injection, SSRF, webhooks, protocol abuse, and remediation follow-up. |
+| Monitoring and evidence           | CC7.2, CC7.3               | A.8.15, A.8.16                 | Authenticated request logs, structured results output, credit-ledger review, generated asset-record review.                    |
+| Change and release readiness      | CC8.1                      | A.8.32                         | Pre-launch assessment, documented scope, documented outcome, edge-security hardening follow-up.                                |
+| Incident readiness and disclosure | CC7.4, CC7.5               | A.5.24, A.5.26, A.5.27         | Public limitations, responsible disclosure channels, remediation tracking, continuing assessment plan.                         |
 
 The mapping is intentionally conservative. It shows how this assessment can support a broader security-evidence program; it does not replace auditor testing, control operation evidence, access reviews, vendor reviews, risk assessments, or formal certification work.
 
@@ -628,15 +628,15 @@ No severity-rated findings were identified by the 300-attempt attack suite withi
 
 The assessment still produced follow-up hardening items.
 
-| Priority | Item | Public status |
-| --- | --- | --- |
-| P1 | Review and harden Cloudflare WAF/API Shield policy enforcement | Completed after assessment review |
-| P1 | Preserve application and database invariants independent of edge filtering | Ongoing design requirement |
-| P2 | Continue testing cross-region timing behavior under concurrency | Ongoing |
-| P2 | Keep raw payload scripts internal and maintain sanitized public reporting | Completed |
-| P2 | Retain structured evidence for security review without publishing exploitable details | Completed |
-| P3 | Continue periodic red-team runs as the provider and model surface expands | Planned |
-| P3 | Re-run targeted regression tests when new providers, model schemas, webhook handlers, billing flows, or regions are introduced | Planned |
+| Priority | Item                                                                                                                           | Public status                     |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| P1       | Review and harden Cloudflare WAF/API Shield policy enforcement                                                                 | Completed after assessment review |
+| P1       | Preserve application and database invariants independent of edge filtering                                                     | Ongoing design requirement        |
+| P2       | Continue testing cross-region timing behavior under concurrency                                                                | Ongoing                           |
+| P2       | Keep raw payload scripts internal and maintain sanitized public reporting                                                      | Completed                         |
+| P2       | Retain structured evidence for security review without publishing exploitable details                                          | Completed                         |
+| P3       | Continue periodic red-team runs as the provider and model surface expands                                                      | Planned                           |
+| P3       | Re-run targeted regression tests when new providers, model schemas, webhook handlers, billing flows, or regions are introduced | Planned                           |
 
 The goal of the follow-up was not to fix a discovered application exploit. The goal was to strengthen defense-in-depth and keep public reporting safe.
 
@@ -707,13 +707,13 @@ This public report does not create an obligation, warranty, or attestation. It i
 
 ## Document control
 
-| Field | Value |
-| --- | --- |
-| Document version | 1.0 |
-| Assessment date | March 13, 2026 |
-| Public report publication date | May 3, 2026 |
-| Internal owner | BabySea Security |
-| Sanitization review | Completed. No secrets, identifiers, or reusable exploit material. |
-| Sign-off | Internal security and comms sign-off completed prior to publication |
-| Next planned assessment | Periodic, as the provider and model surface expands |
-| Security contact | [security@babysea.ai](mailto:security@babysea.ai) |
+| Field                          | Value                                                               |
+| ------------------------------ | ------------------------------------------------------------------- |
+| Document version               | 1.0                                                                 |
+| Assessment date                | March 13, 2026                                                      |
+| Public report publication date | May 3, 2026                                                         |
+| Internal owner                 | BabySea Security                                                    |
+| Sanitization review            | Completed. No secrets, identifiers, or reusable exploit material.   |
+| Sign-off                       | Internal security and comms sign-off completed prior to publication |
+| Next planned assessment        | Periodic, as the provider and model surface expands                 |
+| Security contact               | [security@babysea.ai](mailto:security@babysea.ai)                   |

@@ -8,14 +8,16 @@ BabySea is the execution control plane for generative media. Because BabySea sit
 
 This repository contains sanitized public security artifacts. It is designed for customers, developers, partners, and security reviewers who want to understand how BabySea tests and documents its production security posture without exposing operational secrets or replayable attack payloads.
 
-## Latest public report
+## Latest public reports
 
-| Date       | Report                                                                                  | Type                             | Scope                           | Result                              |
-| ---------- | --------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------- | ----------------------------------- |
-| 2026-03-13 | [White-Box Red-Team Assessment](./reports/2026-03-13-white-box-red-team-assessment.mdx) | Public sanitized red-team report | US, EU, APAC production regions | 300 attempts, 0 unexpected findings |
+| Date       | Report                                                                                                        | Type                             | Scope                           | Result                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------- | ----------------------------------- |
+| 2026-12-27 | [Incident Response - Signup Hardening](./reports/2026-12-27-incident-response-signup-hardening.mdx)            | Public sanitized incident report | US, EU, JP production regions   | 246 attacker accounts, 0 data breach, same-day remediation |
+| 2026-03-13 | [White-Box Red-Team Assessment](./reports/2026-03-13-white-box-red-team-assessment.mdx)                       | Public sanitized red-team report | US, EU, JP production regions   | 300 attempts, 0 unexpected findings |
 
-Related story:
+Related stories:
 
+- [A real attacker hit BabySea - here is what happened and what we did](https://babysea.ai/blog/a-real-attacker-hit-babysea-here-is-what-happened-and-what-we-did)
 - [We ran 300 White-Box Attacks against BabySea before launch](https://babysea.ai/blog/we-ran-300-white-box-attacks-against-babysea-before-launch)
 
 ## What is in this repo
