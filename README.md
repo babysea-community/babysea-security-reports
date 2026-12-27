@@ -17,8 +17,8 @@ This repository contains sanitized public security artifacts. It is designed for
 
 Related stories:
 
-- [A real attacker hit BabySea - here is what happened and what we did](https://babysea.ai/blog/a-real-attacker-hit-babysea-here-is-what-happened-and-what-we-did)
-- [We ran 300 White-Box Attacks against BabySea before launch](https://babysea.ai/blog/we-ran-300-white-box-attacks-against-babysea-before-launch)
+- [71 minutes, 246 accounts, zero breach - inside BabySea's first real-world attack](https://babysea.ai/blog/71-minutes-246-accounts-zero-breach-inside-babyseas-first-real-world-attack)
+- [We ran 300 white-box attacks against BabySea before launch](https://babysea.ai/blog/we-ran-300-white-box-attacks-against-babysea-before-launch)
 
 ## What is in this repo
 
