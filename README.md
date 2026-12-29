@@ -10,10 +10,10 @@ This repository contains sanitized public security artifacts. It is designed for
 
 ## Latest public reports
 
-| Date       | Report                                                                                                        | Type                             | Scope                           | Result                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------------- | ----------------------------------- |
-| 2026-12-27 | [Incident Response - Signup Hardening](./reports/2026-12-27-incident-response-signup-hardening.mdx)            | Public sanitized incident report | US, EU, JP production regions   | 246 attacker accounts, 0 data breach, same-day remediation |
-| 2026-03-13 | [White-Box Red-Team Assessment](./reports/2026-03-13-white-box-red-team-assessment.mdx)                       | Public sanitized red-team report | US, EU, JP production regions   | 300 attempts, 0 unexpected findings |
+| Date       | Report                                                                                              | Type                             | Scope                         | Result                                                     |
+| ---------- | --------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------------- | ---------------------------------------------------------- |
+| 2026-12-27 | [Incident Response - Signup Hardening](./reports/2026-12-27-incident-response-signup-hardening.mdx) | Public sanitized incident report | US, EU, JP production regions | 246 attacker accounts, 0 data breach, same-day remediation |
+| 2026-03-13 | [White-Box Red-Team Assessment](./reports/2026-03-13-white-box-red-team-assessment.mdx)             | Public sanitized red-team report | US, EU, JP production regions | 300 attempts, 0 unexpected findings                        |
 
 Related stories:
 
@@ -147,16 +147,16 @@ If you believe you have found a security issue in BabySea, please report it resp
 
 ### Reporting channels
 
-| Channel              | Address                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------ |
-| Email                | [security@babysea.ai](mailto:security@babysea.ai)                                                |
-| Security policy      | [https://babysea.ai/security](https://babysea.ai/security)                                       |
-| Privacy policy       | [https://babysea.ai/privacy-policy](https://babysea.ai/privacy-policy)                           |
-| Machine-readable     | [https://babysea.ai/.well-known/security.txt](https://babysea.ai/.well-known/security.txt)       |
-| Encryption (PGP)     | [https://babysea.ai/.well-known/pgp-key.txt](https://babysea.ai/.well-known/pgp-key.txt)         |
-| Acknowledgments      | [https://babysea.ai/acknowledgments](https://babysea.ai/acknowledgments)                         |
-| Support (non-urgent) | [https://babysea.ai/support](https://babysea.ai/support)                                         |
-| Trust center         | [https://trust.babysea.ai](https://trust.babysea.ai)                                             |
+| Channel              | Address                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| Email                | [security@babysea.ai](mailto:security@babysea.ai)                                          |
+| Security policy      | [https://babysea.ai/security](https://babysea.ai/security)                                 |
+| Privacy policy       | [https://babysea.ai/privacy-policy](https://babysea.ai/privacy-policy)                     |
+| Machine-readable     | [https://babysea.ai/.well-known/security.txt](https://babysea.ai/.well-known/security.txt) |
+| Encryption (PGP)     | [https://babysea.ai/.well-known/pgp-key.txt](https://babysea.ai/.well-known/pgp-key.txt)   |
+| Acknowledgments      | [https://babysea.ai/acknowledgments](https://babysea.ai/acknowledgments)                   |
+| Support (non-urgent) | [https://babysea.ai/support](https://babysea.ai/support)                                   |
+| Trust center         | [https://trust.babysea.ai](https://trust.babysea.ai)                                       |
 
 The canonical reporting policy is the published [`security.txt`](https://babysea.ai/.well-known/security.txt). If anything in this README disagrees with `security.txt`, treat `security.txt` as the source of truth.
 
@@ -233,7 +233,7 @@ The goal is to make generative-media execution predictable in production.
 Learn more:
 
 - Website: [https://babysea.ai](https://babysea.ai)
-- Docs: [https://docs.babysea.ai](https://docs.babysea.ai)
+- Docs: [https://babysea.ai/docs](https://babysea.ai/docs)
 - Status: [https://status.babysea.ai](https://status.babysea.ai)
 - Trust center: [https://trust.babysea.ai](https://trust.babysea.ai)
 - GitHub: [https://github.com/babysea-community](https://github.com/babysea-community)
